@@ -19,10 +19,8 @@ use App\Http\Controllers\AccountantHistoryController;
 use App\Http\Controllers\BankRequestController;
 
 
-// Login route (no auth)
 Route::post('/login', [AuthController::class, 'login']);
 
-// Protected routes using CustomAuth middleware
 Route::middleware('custom.auth')->group(function () {
     Route::get('/user', [AuthController::class, 'user']);
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -30,13 +28,11 @@ Route::middleware('custom.auth')->group(function () {
 
 // ★★★★★★★★★★★★★★★★★★★★★ TREASURY ★★★★★★★★★★★★★★★★★★★★★
 
-// Treasury Dashboard routes (no authentication)
 Route::prefix('treasury-dashboard')->group(function () {
     Route::get('/data', [TreasuryDashboardController::class, 'getDashboardData']);
     Route::get('/cash-flow-trend', [TreasuryDashboardController::class, 'getCashFlowTrend']);
 });
 
-// Payment routes without authentication
 Route::prefix('payments')->group(function () {
     Route::get('/categories', [PaymentController::class, 'getPaymentCategories']);
     Route::post('/search-student', [PaymentController::class, 'searchStudent']);
@@ -79,7 +75,6 @@ Route::prefix('payment-history')->group(function () {
     Route::get('/transaction/{id}', [PaymentHistoryController::class, 'getPaymentDetails']);
 });
 
-// Treasury Report routes (no authentication)
 Route::prefix('treasury-reports')->group(function () {
     Route::get('/cash-flow', [TreasuryReportController::class, 'getCashFlow']);
     Route::get('/outstanding-balances', [TreasuryReportController::class, 'getOutstandingBalances']);
@@ -99,7 +94,6 @@ Route::prefix('accountant-dashboard')->group(function () {
     Route::get('/recent-activities', [AccountantDashboardController::class, 'getRecentActivities']);
 });
 
-// Record Transaction routes (no authentication)
 Route::prefix('record-transaction')->group(function () {
     Route::get('/categories', [RecordTransactionController::class, 'getCategories']);
     Route::get('/transactions', [RecordTransactionController::class, 'getTransactions']);
@@ -108,7 +102,7 @@ Route::prefix('record-transaction')->group(function () {
     Route::get('/transaction/{id}', [RecordTransactionController::class, 'getTransactionDetails']);
     Route::put('/update-status/{id}', [RecordTransactionController::class, 'updateTransactionStatus']);
 });
-// Update the invoices route group in api.php
+
 Route::prefix('invoices')->group(function () {
     Route::get('/', [InvoicesController::class, 'getInvoices']);
     Route::get('/stats', [InvoicesController::class, 'getInvoiceStats']);
@@ -120,7 +114,6 @@ Route::prefix('invoices')->group(function () {
     Route::post('/export', [InvoicesController::class, 'exportReport']);
 });
 
-// Financial Planning routes (no authentication)
 Route::prefix('financial-planning')->group(function () {
     Route::get('/overview-stats', [FinancialPlanningController::class, 'getOverviewStats']);
     Route::get('/department-budgets', [FinancialPlanningController::class, 'getDepartmentBudgets']);
@@ -146,7 +139,6 @@ Route::prefix('accountant-history')->group(function () {
     Route::post('/export', [AccountantHistoryController::class, 'exportAuditLog']);
 });
 
-// Bank Request routes (no authentication)
 Route::prefix('bank-requests')->group(function () {
     Route::get('/', [BankRequestController::class, 'getBankRequests']);
     Route::get('/pending', [BankRequestController::class, 'getPendingRequests']);
